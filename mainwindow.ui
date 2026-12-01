@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1180</width><height>820</height></rect></property>
+  <property name="windowTitle"><string>Лабораторная 1 — Кнопки и Формы · C++ / Qt</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <item><widget class="QLabel" name="heading"><property name="text"><string>Кнопки и Формы — лаборатория событий</string></property><property name="styleSheet"><string>font-size: 22px; font-weight: bold; padding: 6px;</string></property></widget></item>
+    <item><widget class="QLabel" name="hint"><property name="text"><string>Меняйте элементы слева, наблюдайте результат справа и события в журнале.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+    <item><widget class="QSplitter" name="splitter">
+     <property name="orientation"><enum>Qt::Horizontal</enum></property>
+     <widget class="QScrollArea" name="controlsScroll">
+      <property name="minimumSize"><size><width>340</width><height>0</height></size></property>
+      <property name="widgetResizable"><bool>true</bool></property>
+      <widget class="QWidget" name="controlsContents">
+       <layout class="QVBoxLayout" name="controlsLayout">
+        <item><widget class="QGroupBox" name="controlGroup">
+         <property name="title"><string>Свойства и взаимодействия</string></property>
+         <layout class="QVBoxLayout" name="groupLayout">
+          <item><widget class="QLabel" name="textLabel"><property name="text"><string>Текст надписи и первой кнопки:</string></property></widget></item>
+          <item><widget class="QLineEdit" name="textInput"><property name="text"><string>Привет, Qt!</string></property><property name="placeholderText"><string>Введите текст</string></property></widget></item>
+          <item><widget class="QLabel" name="colorLabel"><property name="text"><string>Цвет фигуры:</string></property></widget></item>
+          <item><widget class="QComboBox" name="colorCombo">
+           <item><property name="text"><string>Синий</string></property></item>
+           <item><property name="text"><string>Зелёный</string></property></item>
+           <item><property name="text"><string>Оранжевый</string></property></item>
+          </widget></item>
+          <item><widget class="QCheckBox" name="enabledCheck"><property name="text"><string>Поле ввода и кнопки активны</string></property><property name="checked"><bool>true</bool></property></widget></item>
+          <item><layout class="QHBoxLayout" name="radioLayout">
+           <item><widget class="QRadioButton" name="circleRadio"><property name="text"><string>Круг</string></property><property name="checked"><bool>true</bool></property></widget></item>
+           <item><widget class="QRadioButton" name="squareRadio"><property name="text"><string>Квадрат</string></property></widget></item>
+          </layout></item>
+          <item><widget class="QLabel" name="sizeLabel"><property name="text"><string>Размер фигуры: ползунок ↔ число ↔ индикатор</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+          <item><widget class="QSlider" name="sizeSlider"><property name="minimum"><number>20</number></property><property name="maximum"><number>100</number></property><property name="value"><number>60</number></property><property name="orientation"><enum>Qt::Horizontal</enum></property></widget></item>
+          <item><widget class="QSpinBox" name="sizeSpin"><property name="minimum"><number>20</number></property><property name="maximum"><number>100</number></property><property name="value"><number>60</number></property><property name="suffix"><string> px</string></property></widget></item>
+          <item><widget class="QProgressBar" name="sizeProgress"><property name="minimum"><number>20</number></property><property name="maximum"><number>100</number></property><property name="value"><number>60</number></property><property name="format"><string>Размер: %v px</string></property></widget></item>
+          <item><widget class="QPushButton" name="colorButton1"><property name="text"><string>Привет, Qt!</string></property></widget></item>
+          <item><layout class="QHBoxLayout" name="colorsLayout">
+           <item><widget class="QPushButton" name="colorButton2"><property name="text"><string>Кнопка 2</string></property></widget></item>
+           <item><widget class="QPushButton" name="colorButton3"><property name="text"><string>Кнопка 3</string></property></widget></item>
+          </layout></item>
+          <item><widget class="QPushButton" name="callHandlerButton"><property name="text"><string>Вызвать обработчик напрямую</string></property></widget></item>
+          <item><widget class="QPushButton" name="clickButton"><property name="text"><string>Вызвать click() у кнопки 1</string></property></widget></item>
+         </layout>
+        </widget></item>
+        <item><widget class="QGroupBox" name="timerGroup"><property name="title"><string>Таймер без остановки интерфейса</string></property>
+         <layout class="QVBoxLayout" name="timerLayout">
+          <item><widget class="QLabel" name="intervalLabel"><property name="text"><string>Интервал: 1000 мс (изменяется регулятором)</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+          <item><widget class="QDial" name="intervalDial"><property name="maximumSize"><size><width>100</width><height>70</height></size></property><property name="minimum"><number>1</number></property><property name="maximum"><number>20</number></property><property name="value"><number>10</number></property><property name="notchesVisible"><bool>true</bool></property></widget></item>
+          <item><widget class="QLCDNumber" name="timerDisplay"><property name="digitCount"><number>6</number></property><property name="minimumSize"><size><width>0</width><height>35</height></size></property></widget></item>
+          <item><widget class="QCheckBox" name="timerCheck"><property name="text"><string>Запустить таймер</string></property></widget></item>
+          <item><widget class="QPushButton" name="delayButton"><property name="text"><string>Показать сообщение через 2 секунды</string></property></widget></item>
+         </layout>
+        </widget></item>
+       </layout>
+      </widget>
+     </widget>
+     <widget class="QTabWidget" name="tabs">
+      <widget class="QWidget" name="eventsTab"><attribute name="title"><string>События и кнопки</string></attribute>
+       <layout class="QVBoxLayout" name="eventsLayout">
+        <item><widget class="QLabel" name="previewLabel"><property name="text"><string>Привет, Qt!</string></property><property name="wordWrap"><bool>true</bool></property><property name="styleSheet"><string>font-size: 18px; padding: 8px;</string></property></widget></item>
+        <item><widget class="EventArea" name="eventArea"/></item>
+        <item><widget class="QLabel" name="eventLabel"><property name="text"><string>Последнее событие появится здесь.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="galleryTab"><attribute name="title"><string>Другие компоненты</string></attribute>
+       <layout class="QVBoxLayout" name="galleryLayout">
+        <item><widget class="QLabel" name="galleryHint"><property name="text"><string>Выберите строку списка или узел дерева, измените ячейку, текст, дату и время.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+        <item><layout class="QHBoxLayout" name="listTreeLayout">
+         <item><widget class="QListWidget" name="colorList">
+          <item><property name="text"><string>Синий</string></property></item>
+          <item><property name="text"><string>Зелёный</string></property></item>
+          <item><property name="text"><string>Оранжевый</string></property></item>
+         </widget></item>
+         <item><widget class="QTreeWidget" name="componentTree"><column><property name="text"><string>Компоненты</string></property></column></widget></item>
+        </layout></item>
+        <item><widget class="QTableWidget" name="propertyTable"><property name="rowCount"><number>3</number></property><property name="columnCount"><number>2</number></property><column><property name="text"><string>Свойство</string></property></column><column><property name="text"><string>Значение (измените)</string></property></column></widget></item>
+        <item><widget class="QTextEdit" name="noteEdit"><property name="placeholderText"><string>Многострочный текст: первая строка попадёт в надпись</string></property><property name="acceptRichText"><bool>false</bool></property></widget></item>
+        <item><layout class="QHBoxLayout" name="dateTimeLayout">
+         <item><widget class="QDateEdit" name="dateEdit"><property name="calendarPopup"><bool>true</bool></property><property name="displayFormat"><string>dd.MM.yyyy</string></property></widget></item>
+         <item><widget class="QTimeEdit" name="timeEdit"><property name="displayFormat"><string>HH:mm:ss</string></property></widget></item>
+        </layout></item>
+       </layout>
+      </widget>
+     </widget>
+    </widget></item>
+    <item><widget class="QLabel" name="logLabel"><property name="text"><string>Журнал событий (последние 250 строк)</string></property></widget></item>
+    <item><widget class="QPlainTextEdit" name="eventLog"><property name="readOnly"><bool>true</bool></property><property name="maximumSize"><size><width>16777215</width><height>130</height></size></property></widget></item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="demoMenu"><property name="title"><string>Демонстрация</string></property><addaction name="actionRepaint"/><addaction name="actionNextTab"/><addaction name="actionOrientation"/></widget>
+   <widget class="QMenu" name="helpMenu"><property name="title"><string>Справка</string></property><addaction name="actionAbout"/></widget>
+   <addaction name="demoMenu"/><addaction name="helpMenu"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionRepaint"><property name="text"><string>Запросить перерисовку (Paint)</string></property></action>
+  <action name="actionNextTab"><property name="text"><string>Следующая вкладка</string></property></action>
+  <action name="actionOrientation"><property name="text"><string>Изменить направление разделителя</string></property></action>
+  <action name="actionAbout"><property name="text"><string>О работе</string></property></action>
+ </widget>
+ <customwidgets><customwidget><class>EventArea</class><extends>QFrame</extends><header>eventarea.h</header><container>1</container></customwidget></customwidgets>
+ <resources/>
+ <connections/>
+</ui>
